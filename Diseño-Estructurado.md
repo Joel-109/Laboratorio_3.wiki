@@ -1,6 +1,5 @@
 
-
-How many subnets do you need?
+# ¿Cuántas subredes se necesitan?
 
 How many devices/hosts does a given subnet require? 
 
