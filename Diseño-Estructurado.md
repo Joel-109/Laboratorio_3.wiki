@@ -8,11 +8,9 @@
 
 ## Intranet BOG: 
 - VLAN 8 (PC1, PC3 ,R1_BOG) -> 3
-
 - VLAN 16 (PC2,PC4, R1_BOG) -> 3
-
 - VLAN 24 (Server, Printer1, Printer2, R1_BOG) -> 4
-- VLAN 99 (R1_BOG, S1_Intranet, S2_Intranet, S3_Intranet) 
+- VLAN 99 (R1_BOG, S1_Intranet, S2_Intranet, S3_Intranet) -> 4
 
 ## 
 
