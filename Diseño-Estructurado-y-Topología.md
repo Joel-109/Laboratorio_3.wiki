@@ -67,9 +67,53 @@ ipv6 dhcp pool stateless
 Para configurar SLAAC fue necesario asignar a cada subinterfaz del router la bandera, que permite indicar el tipo de direccionamiento a utilizar. A continuación se expone el comando base que se realizó para cada subinterfaz del router MAD y BOG.
 ```
 interface FastEthernet0/1.X
- encapsulation dot1Q 8
- no ip address
- ipv6 address 2001:1200:FA11:FF08::1/64
  ipv6 nd other-config-flag
  ipv6 dhcp server stateless
 ```
+
+
+# Configuración de Servicios de Comunicación Inter e Intra-LAN
+De acuerdo a las necesidades del cliente, se identificó que para la parte superior de la red intermedia (INTERNET) se debía configurar OSPFVv2 e EIGRP, protocolos que permiten que los routers esten informados de ciertos fragmentos de la topología y el costo para llegar a cada dispositivo conocido.
+
+**Configuración OSPFv2**
+Para configurar OSPFv2, se especifico la red con su respectiva máscara (o inversa de la máscara) y el area perteneciente.
+```
+router ospf 10
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 86.106.78.0 0.0.0.3 area 0
+```
+
+**Configuración EIGRP**
+Para configurar EIGRP, fue necesario especificar la red en la que se deseaba que el router escuchara y enviara mensajes EIGRP.
+```
+router eigrp 80
+ network 86.106.78.4 0.0.0.3
+ network 86.106.78.12 0.0.0.3
+!
+```
+
+Por otro parte, para configurar las distintas VLAN's fue necesario utilizar enlaces truncales, junto con una encapsulation dot1Q en cada subinterfaz del router perteneciente a la respectiva VLAN. A continucación se expone la configuración base utilizada para la creación de VLANS y asignación de puertos truncales. Vale la pena aclarar que a cada VLAN administrativa en los switches se le asigno una propia dirección ipv6.
+
+**Encapsulamiento**
+```
+interface FastEthernet0/1.x
+ encapsulation dot1Q X
+```
+
+**Enlaces Truncales**
+```
+interface FastEthernet0/X
+ switchport access vlan 99
+ switchport trunk native vlan 99
+ switchport mode trunk
+```
+
+**Puertos de VLAN en Switch**
+```
+interface FastEthernet0/X
+ switchport access vlan X
+ switchport mode access
+```
+
+![Internet](https://github.com/Joel-109/Laboratorio_3/blob/main/Internet.png?raw=true)
