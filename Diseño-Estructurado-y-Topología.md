@@ -4,7 +4,7 @@
 - **Intranet BOG:** 4 subredes (4 VLANS)
 - **Intranet MAD:** 4 subredes (4 VLANS)
 
-# ¿Cuántas interfaces/hosts requiere la subnet?
+# ¿Cuántas interfaces/hosts requiere la subnet y que dispositivos son parte de cada subred?
 
 ## Intranet BOG: 
 - VLAN 8 (PC1, PC3 ,R1_BOG) -> 3
@@ -21,18 +21,22 @@
 ## DMZ
 - DNS Server, WEB_Server, Tracker_Server, Router -> 4
 
-## Internet IPv4
+## Internet IPv4 & Links
+- ISP_BOG - ISP_NET, ISP_BOG - ISP_FL, ISP_NET - ISP_ESP, ISP_NET - IS_FL, ISP_FL - ISP_ESP -> 5
+- ISP_ESP - R2_ESP -> 1
+- ISP_BOG - R1_BOG -> 1
 
-## E
+# ¿Que partes de la red usarán IP's públicas y cuales IP's privadas? 
+- DMZ: Todos usan pública
+- Intranet BOG: Servidor, Router y VLAN's direcciones públicas, los restantes privadas.
+- Intranet MAD: Router, Switch Multicapa y VLAN's direcciones públicas, los restantes Privadas
+- Internet: Todas las direcciones deben ser públicas.
 
 
-How many devices/hosts does a given subnet require? 
 
-What devices/interfaces are part of the subnet? 
 
-Which parts of your network use private addresses and which use public? 
-
-Where should the addresses be conserved? 
+# ¿Donde las direcciones deben ser conservadas ?
+- En los servidores, routers y VLAN's de toda la topología, el resto debe usar direcciones estáticas.
 
 
 # Topología Planteada
