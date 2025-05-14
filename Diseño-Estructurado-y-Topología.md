@@ -53,9 +53,23 @@
 
 
 # Configuración Servicios de Asignación Eficiente de Direccionamiento
-- Se configuró DHCP Stateless con SLAAC, debido a que no hace falta dar un seguimiento de la asignación de direcciones. De esta manera, se configuró dicho servicio en los routers de ambas redes (Intranet BOG e Intranet MAD) de la siguiente manera:
+- Se configuró DHCP Stateless con SLAAC, debido a que no hace falta dar un seguimiento de la asignación de direcciones. De esta manera, se configuró dicho servicio en los routers de ambas redes (Intranet BOG e Intranet MAD)l, para que brindará solamente la dirección del servidor DNS y los hosts pudieran armar su propia dirección IPv6 en base a su dirección MAC y a la IP del mismo router. A continuación se exponen los comandos base realizados para la configuración de este servicio. 
 
+
+**DHCP STATELESS**
 ```
-asas
+ipv6 dhcp pool stateless
+ dns-server 2001:1200:FC11:FFF1::3
+ domain-name jaan.com
+```
 
+**CONFIGURACIÓN SLAAC**
+Para configurar SLAAC fue necesario asignar a cada subinterfaz del router la bandera, que permite indicar el tipo de direccionamiento a utilizar. A continuación se expone el comando base que se realizó para cada subinterfaz del router MAD y BOG.
+```
+interface FastEthernet0/1.X
+ encapsulation dot1Q 8
+ no ip address
+ ipv6 address 2001:1200:FA11:FF08::1/64
+ ipv6 nd other-config-flag
+ ipv6 dhcp server stateless
 ```
