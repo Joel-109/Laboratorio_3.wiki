@@ -33,3 +33,16 @@ What devices/interfaces are part of the subnet?
 Which parts of your network use private addresses and which use public? 
 
 Where should the addresses be conserved? 
+
+
+# Topología Planteada
+
+![Topología](https://github.com/Joel-109/Laboratorio_3/blob/main/Topologia.png?raw=true)
+
+# Cableado Estructurado
+
+
+![Cableado Estructurado 1](https://github.com/Joel-109/Laboratorio_3/blob/main/Cableado_Estructurado_1.png)
+
+
+![Cableado Estructurado 2](https://github.com/Joel-109/Laboratorio_3/blob/main/Cableado_Estructurado_2.png?raw=true)
