@@ -75,6 +75,8 @@ interface FastEthernet0/1.X
 # Configuración de Servicios de Comunicación Inter e Intra-LAN
 De acuerdo a las necesidades del cliente, se identificó que para la parte superior de la red intermedia (INTERNET) se debía configurar OSPFVv2 e EIGRP, protocolos que permiten que los routers esten informados de ciertos fragmentos de la topología y el costo para llegar a cada dispositivo conocido.
 
+![Internet](https://github.com/Joel-109/Laboratorio_3/blob/main/Internet.png?raw=true)
+
 **Configuración OSPFv2**
 Para configurar OSPFv2, se especifico la red con su respectiva máscara (o inversa de la máscara) y el area perteneciente.
 ```
@@ -116,4 +118,25 @@ interface FastEthernet0/X
  switchport mode access
 ```
 
-![Internet](https://github.com/Joel-109/Laboratorio_3/blob/main/Internet.png?raw=true)
+# Servicios de Migración
+Dado que la red de INTERNET tiene direccionamiento IPv6 y las redes externas (DMZ, MAD,BOG) están en IPv6, se optó por utiliza el servicio de migración de tunneling, donde se encapsularon paquetes ipv6 en paquetes ipv4. A continuación se explica la configuración base para el tunneling desde un router (se tiene que hacer también el mismo proceso en el router que conecta con la otra red ipv6).
+
+```
+interface Tunnel0
+ ipv6 address 2001:1200:FC11:FFF3::1/64
+ tunnel source Serial0/0/1
+ tunnel destination 86.106.78.14
+ tunnel mode ipv6ip
+```
+![Tunneling](https://github.com/Joel-109/Laboratorio_3/blob/main/Tunneling.png?raw=true)
+
+# Monitoreo de Empleados
+Dada la necesidad de monitorear los empleados, se decidió enviar paquetes TCP del computador enlazado al Beacon (que transmitió por el protocolo Bluetooth) al servidor Tracer, de modo que este los recibierá y los volvierá a transmitir.
+
+
+
+# Conclusiones
+
+El proyecto final resultó efectivo, al poder crear distintas subredes en el direcccionamient y lograr un correcto servicio de migración entre ipv6 a ipv4. También, se se hizó el monitoreo de los empleados mediante el envío de paquetes por TCP, facilitando a la empresa la viligancia y localización de sus trabajadores.
+
+
