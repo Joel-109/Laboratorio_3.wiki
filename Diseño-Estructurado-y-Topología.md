@@ -50,3 +50,12 @@
 
 
 ![Cableado Estructurado 2](https://github.com/Joel-109/Laboratorio_3/blob/main/Cableado_Estructurado_2.png?raw=true)
+
+
+# Configuración Servicios de Asignación Eficiente de Direccionamiento
+- Se configuró DHCP Stateless con SLAAC, debido a que no hace falta dar un seguimiento de la asignación de direcciones. De esta manera, se configuró dicho servicio en los routers de ambas redes (Intranet BOG e Intranet MAD) de la siguiente manera:
+
+```
+asas
+
+```
